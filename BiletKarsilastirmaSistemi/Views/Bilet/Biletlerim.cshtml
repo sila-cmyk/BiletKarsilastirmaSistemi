@@ -1,0 +1,231 @@
+﻿@model List<BiletKarsilastirmaSistemi.Models.Bilet>
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biletlerim</title>
+
+    <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Segoe UI', sans-serif;
+            }
+
+            body {
+                min-height: 100vh;
+                background: radial-gradient(circle at top left, #6366f1 0%, transparent 25%), radial-gradient(circle at bottom right, #ec4899 0%, transparent 25%), #020617;
+                color: white;
+                padding: 40px;
+            }
+
+            .topbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 40px;
+            }
+
+                .topbar h1 {
+                    font-size: 42px;
+                    font-weight: 800;
+                }
+
+            .buttons {
+                display: flex;
+                gap: 15px;
+            }
+
+            .btn {
+                padding: 13px 22px;
+                border-radius: 16px;
+                text-decoration: none;
+                color: white;
+                font-weight: 600;
+                transition: .25s;
+            }
+
+            .primary {
+                background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            }
+
+            .danger {
+                background: linear-gradient(135deg, #ef4444, #f97316);
+            }
+
+            .btn:hover {
+                transform: translateY(-2px);
+                opacity: .92;
+            }
+
+            .empty-box {
+                padding: 45px;
+                border-radius: 28px;
+                background: rgba(255,255,255,0.08);
+                border: 1px solid rgba(255,255,255,0.12);
+                backdrop-filter: blur(18px);
+                text-align: center;
+            }
+
+                .empty-box h2 {
+                    margin-bottom: 10px;
+                    font-size: 30px;
+                }
+
+            .ticket-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+                gap: 30px;
+            }
+
+            .ticket-card {
+                position: relative;
+                overflow: hidden;
+                border-radius: 30px;
+                padding: 28px;
+                background: rgba(255,255,255,0.08);
+                border: 1px solid rgba(255,255,255,0.14);
+                backdrop-filter: blur(18px);
+                box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+            }
+
+                .ticket-card::before {
+                    content: "";
+                    position: absolute;
+                    top: -80px;
+                    right: -80px;
+                    width: 180px;
+                    height: 180px;
+                    background: rgba(255,255,255,0.08);
+                    border-radius: 50%;
+                }
+
+            .badge {
+                display: inline-block;
+                padding: 9px 15px;
+                border-radius: 999px;
+                background: rgba(255,255,255,0.14);
+                margin-bottom: 20px;
+                font-size: 14px;
+            }
+
+            .route {
+                font-size: 34px;
+                font-weight: 800;
+                margin-bottom: 20px;
+            }
+
+            .info {
+                margin-bottom: 12px;
+                color: #dbeafe;
+                font-size: 15px;
+            }
+
+            .price {
+                margin-top: 25px;
+                font-size: 36px;
+                font-weight: 800;
+                color: #facc15;
+            }
+
+            .cancel-btn {
+                display: inline-block;
+                margin-top: 25px;
+                padding: 13px 20px;
+                border-radius: 16px;
+                background: linear-gradient(135deg, #ef4444, #dc2626);
+                color: white;
+                text-decoration: none;
+                font-weight: 700;
+                transition: .25s;
+            }
+
+                .cancel-btn:hover {
+                    transform: scale(1.03);
+                }
+
+            .ticket-line {
+                margin: 22px 0;
+                height: 1px;
+                background: rgba(255,255,255,0.12);
+            }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <h1>Biletlerim 🎟️</h1>
+
+        <div class="buttons">
+            <a href="/Sefer/Index" class="btn primary">
+                Seferlere Dön
+            </a>
+
+            <a href="/Account/Cikis" class="btn danger">
+                Çıkış Yap
+            </a>
+        </div>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="empty-box">
+            <h2>Henüz bilet satın alınmadı</h2>
+
+            <p>
+                Otobüs, tren veya uçak seferlerinden birini seçerek
+                yolculuğunu başlatabilirsin.
+            </p>
+        </div>
+    }
+    else
+    {
+        <div class="ticket-grid">
+
+            @foreach (var bilet in Model)
+            {
+                <div class="ticket-card">
+
+                    <div class="badge">
+                        @bilet.Sefer.UlasimTipi.TipAdi
+                    </div>
+
+                    <div class="route">
+                        @bilet.Sefer.Kalkis → @bilet.Sefer.Varis
+                    </div>
+
+                    <div class="info">
+                        🏢 Firma: @bilet.Sefer.Firma.FirmaAdi
+                    </div>
+
+                    <div class="info">
+                        📅 Tarih: @bilet.Sefer.Tarih
+                    </div>
+
+                    <div class="info">
+                        ⏰ Saat: @bilet.Sefer.Saat
+                    </div>
+
+                    <div class="ticket-line"></div>
+
+                    <div class="price">
+                        @bilet.Sefer.Fiyat TL
+                    </div>
+
+                    <a href="/Bilet/IptalEt/@bilet.Id"
+                       class="cancel-btn">
+                        Bileti İptal Et
+                    </a>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</body>
+</html>

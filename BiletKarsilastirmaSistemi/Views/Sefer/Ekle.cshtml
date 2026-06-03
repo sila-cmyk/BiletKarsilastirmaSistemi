@@ -1,0 +1,96 @@
+﻿@page
+@model BiletKarsilastirmaSistemi.Views.Sefer.EkleModel
+@{
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Sefer Ekle</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #020617, #1e293b);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-card {
+            width: 520px;
+            padding: 35px;
+            border-radius: 28px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 16px;
+            border-radius: 15px;
+            border: none;
+            outline: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 16px;
+            border: none;
+            color: white;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            cursor: pointer;
+        }
+
+        .back {
+            display: block;
+            margin-top: 18px;
+            color: #cbd5e1;
+            text-align: center;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-card">
+        <h1>Yeni Sefer Ekle</h1>
+
+        <form method="post">
+            <input name="Kalkis" placeholder="Kalkış Şehri" />
+            <input name="Varis" placeholder="Varış Şehri" />
+            <input name="Tarih" placeholder="Tarih örn: 15.06.2026" />
+            <input name="Saat" placeholder="Saat örn: 14:30" />
+            <input name="Fiyat" placeholder="Fiyat" />
+
+            <input name="firmaAdi" placeholder="Firma Adı" />
+
+            <select name="ulasimTipi">
+                <option>Otobüs</option>
+                <option>Tren</option>
+                <option>Uçak</option>
+            </select>
+
+            <button class="btn" type="submit">
+                Seferi Kaydet
+            </button>
+        </form>
+
+        <a class="back" href="/Sefer/Index">Seferlere Dön</a>
+    </div>
+</body>
+</html>
+}
+ 

@@ -1,0 +1,116 @@
+﻿@model BiletKarsilastirmaSistemi.Models.Kullanici
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kayıt Ol | BiletGo</title>
+
+    <style>
+            * {
+                box-sizing: border-box;
+                font-family: 'Segoe UI', sans-serif;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                background: radial-gradient(circle at top left, #6366f1, transparent 30%), radial-gradient(circle at bottom right, #ec4899, transparent 28%), linear-gradient(135deg, #020617, #0f172a);
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .register-card {
+                width: 430px;
+                padding: 38px;
+                border-radius: 30px;
+                background: rgba(255,255,255,0.08);
+                border: 1px solid rgba(255,255,255,0.18);
+                backdrop-filter: blur(20px);
+                box-shadow: 0 30px 90px rgba(0,0,0,0.45);
+            }
+
+            h1 {
+                margin-bottom: 8px;
+                font-size: 34px;
+            }
+
+            p {
+                color: #cbd5e1;
+                margin-bottom: 28px;
+            }
+
+            label {
+                display: block;
+                margin-bottom: 8px;
+                color: #e2e8f0;
+                font-size: 14px;
+            }
+
+            input {
+                width: 100%;
+                padding: 15px;
+                margin-bottom: 18px;
+                border-radius: 16px;
+                border: 1px solid rgba(255,255,255,0.18);
+                background: rgba(15,23,42,0.85);
+                color: white;
+                outline: none;
+            }
+
+                input:focus {
+                    border-color: #818cf8;
+                    box-shadow: 0 0 0 4px rgba(129,140,248,0.18);
+                }
+
+            button {
+                width: 100%;
+                padding: 15px;
+                border: none;
+                border-radius: 18px;
+                background: linear-gradient(135deg, #6366f1, #ec4899);
+                color: white;
+                font-size: 16px;
+                font-weight: 700;
+                cursor: pointer;
+            }
+
+            .login-link {
+                display: block;
+                margin-top: 22px;
+                text-align: center;
+                color: #cbd5e1;
+                text-decoration: none;
+            }
+
+                .login-link:hover {
+                    color: white;
+                }
+    </style>
+</head>
+
+<body>
+    <div class="register-card">
+        <h1>Kayıt Ol</h1>
+        <p>BiletGo sistemine yeni kullanıcı oluştur.</p>
+
+        <form method="post">
+            <label>Kullanıcı Adı</label>
+            <input type="text" name="KullaniciAdi" placeholder="Kullanıcı adını gir" required />
+
+            <label>Şifre</label>
+            <input type="password" name="Sifre" placeholder="Şifre oluştur" required />
+
+            <button type="submit">
+                Hesap Oluştur
+            </button>
+        </form>
+
+        <a class="login-link" href="/Account/Login">
+            Zaten hesabın var mı? Giriş yap
+        </a>
+    </div>
+</body>
+</html>

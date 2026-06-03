@@ -1,0 +1,91 @@
+﻿@model BiletKarsilastirmaSistemi.Models.Sefer
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Sefer Güncelle</title>
+
+    <style>
+            body {
+                margin: 0;
+                min-height: 100vh;
+                background: linear-gradient(135deg, #020617, #1e293b);
+                color: white;
+                font-family: 'Segoe UI', sans-serif;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .form-card {
+                width: 520px;
+                padding: 35px;
+                border-radius: 28px;
+                background: rgba(255,255,255,0.08);
+                border: 1px solid rgba(255,255,255,0.15);
+                backdrop-filter: blur(18px);
+                box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+            }
+
+            input, select {
+                width: 100%;
+                padding: 14px;
+                margin-bottom: 16px;
+                border-radius: 15px;
+                border: none;
+                outline: none;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 14px;
+                border-radius: 16px;
+                border: none;
+                color: white;
+                font-weight: 700;
+                background: linear-gradient(135deg, #6366f1, #ec4899);
+                cursor: pointer;
+            }
+
+            .back {
+                display: block;
+                margin-top: 18px;
+                color: #cbd5e1;
+                text-align: center;
+                text-decoration: none;
+            }
+    </style>
+</head>
+
+<body>
+    <div class="form-card">
+        <h1>Sefer Güncelle</h1>
+
+        <form method="post">
+            <input type="hidden" name="Id" value="@Model.Id" />
+
+            <input name="Kalkis" value="@Model.Kalkis" />
+            <input name="Varis" value="@Model.Varis" />
+            <input name="Tarih" value="@Model.Tarih" />
+            <input name="Saat" value="@Model.Saat" />
+            <input name="Fiyat" value="@Model.Fiyat" />
+
+            <input name="firmaAdi" value="@Model.Firma.FirmaAdi" />
+
+            <select name="ulasimTipi">
+                <option selected>@Model.UlasimTipi.TipAdi</option>
+                <option>Otobüs</option>
+                <option>Tren</option>
+                <option>Uçak</option>
+            </select>
+
+            <button class="btn" type="submit">
+                Güncelle
+            </button>
+        </form>
+
+        <a class="back" href="/Sefer/Index">Seferlere Dön</a>
+    </div>
+</body>
+</html>

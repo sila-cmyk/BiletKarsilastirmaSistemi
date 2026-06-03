@@ -1,0 +1,306 @@
+﻿@model List<BiletKarsilastirmaSistemi.Models.Sefer>
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seferler</title>
+
+    <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Segoe UI', sans-serif;
+            }
+
+            body {
+                min-height: 100vh;
+                background: radial-gradient(circle at top left, #6366f1 0%, transparent 25%), radial-gradient(circle at bottom right, #ec4899 0%, transparent 25%), #020617;
+                color: white;
+                padding: 40px;
+            }
+
+            .navbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 45px;
+            }
+
+            .logo {
+                font-size: 34px;
+                font-weight: 800;
+            }
+
+            .nav-buttons {
+                display: flex;
+                gap: 15px;
+            }
+
+            .btn {
+                padding: 13px 22px;
+                border-radius: 16px;
+                text-decoration: none;
+                color: white;
+                font-weight: 600;
+                transition: .25s;
+            }
+
+            .primary {
+                background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            }
+
+            .danger {
+                background: linear-gradient(135deg, #ef4444, #f97316);
+            }
+
+            .btn:hover {
+                transform: translateY(-2px);
+                opacity: .92;
+            }
+
+            .hero {
+                margin-bottom: 40px;
+                padding: 45px;
+                border-radius: 30px;
+                background: rgba(255,255,255,0.08);
+                border: 1px solid rgba(255,255,255,0.12);
+                backdrop-filter: blur(18px);
+                box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+            }
+
+                .hero h1 {
+                    font-size: 52px;
+                    margin-bottom: 15px;
+                }
+
+                .hero p {
+                    max-width: 700px;
+                    line-height: 1.7;
+                    color: #dbeafe;
+                    font-size: 17px;
+                }
+
+            .category-bar {
+                display: flex;
+                gap: 15px;
+                margin-top: 28px;
+                flex-wrap: wrap;
+            }
+
+            .category {
+                padding: 10px 16px;
+                border-radius: 999px;
+                background: rgba(255,255,255,0.10);
+                border: 1px solid rgba(255,255,255,0.12);
+                font-size: 14px;
+            }
+
+            .cards {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+                gap: 30px;
+            }
+
+            .card {
+                position: relative;
+                overflow: hidden;
+                border-radius: 30px;
+                padding: 28px;
+                background: rgba(255,255,255,0.08);
+                border: 1px solid rgba(255,255,255,0.14);
+                backdrop-filter: blur(18px);
+                box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+                transition: .25s;
+            }
+
+                .card:hover {
+                    transform: translateY(-5px);
+                }
+
+                .card::before {
+                    content: "";
+                    position: absolute;
+                    top: -70px;
+                    right: -70px;
+                    width: 180px;
+                    height: 180px;
+                    background: rgba(255,255,255,0.08);
+                    border-radius: 50%;
+                }
+
+            .type {
+                display: inline-block;
+                padding: 8px 14px;
+                border-radius: 999px;
+                background: rgba(255,255,255,0.12);
+                margin-bottom: 18px;
+                font-size: 14px;
+            }
+
+            .route {
+                font-size: 34px;
+                font-weight: 800;
+                margin-bottom: 18px;
+            }
+
+            .info {
+                margin-bottom: 12px;
+                color: #dbeafe;
+            }
+
+            .line {
+                margin: 22px 0;
+                height: 1px;
+                background: rgba(255,255,255,0.12);
+            }
+
+            .price {
+                font-size: 36px;
+                font-weight: 800;
+                color: #facc15;
+            }
+
+            .buy-btn {
+                display: inline-block;
+                margin-top: 25px;
+                padding: 14px 22px;
+                border-radius: 16px;
+                background: linear-gradient(135deg, #6366f1, #ec4899);
+                text-decoration: none;
+                color: white;
+                font-weight: 700;
+                transition: .25s;
+            }
+
+                .buy-btn:hover {
+                    transform: scale(1.03);
+                }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            BiletGo ✈️
+        </div>
+        <a href="/Sefer/Ekle"
+           class="btn primary">
+            Yeni Sefer Ekle
+        </a>
+        <div class="nav-buttons">
+
+            <a href="/Bilet/Biletlerim"
+               class="btn primary">
+                Biletlerim
+            </a>
+
+            <a href="/Account/Cikis"
+               class="btn danger">
+                Çıkış Yap
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero">
+
+        <h1>
+            En uygun yolculuğu keşfet.
+        </h1>
+
+        <p>
+            Otobüs, tren ve uçak seferlerini tek ekranda karşılaştır.
+            Fiyat, firma, tarih ve saat bilgilerine göre sana en uygun
+            seçeneği hızlıca bul.
+        </p>
+
+        <div class="category-bar">
+            <div class="category">🚌 Otobüs</div>
+            <div class="category">🚆 Tren</div>
+            <div class="category">✈️ Uçak</div>
+            <div class="category">⚡ Hızlı Rezervasyon</div>
+        </div>
+
+    </div>
+
+    <div class="cards">
+
+        @foreach (var sefer in Model)
+        {
+            <div class="card">
+
+                <div class="type">
+                    @sefer.UlasimTipi.TipAdi
+                </div>
+
+                <div class="route">
+                    @sefer.Kalkis → @sefer.Varis
+                </div>
+
+                <div class="info">
+                    🏢 Firma: @sefer.Firma.FirmaAdi
+                </div>
+
+                <div class="info">
+                    📅 Tarih: @sefer.Tarih
+                </div>
+
+                <div class="info">
+                    ⏰ Saat: @sefer.Saat
+                </div>
+
+                <div class="line"></div>
+
+                <div class="price">
+                    @sefer.Fiyat TL
+                </div>
+
+                <a href="/Bilet/BiletAl/@sefer.Id"
+                   class="buy-btn">
+                    Bilet Satın Al 
+
+
+                    <div style="display:flex; gap:10px; margin-top:15px;">
+
+                        <a href="/Sefer/Guncelle/@sefer.Id"
+                           style="
+                            flex:1;
+                            text-align:center;
+                            padding:12px;
+                            border-radius:14px;
+                            text-decoration:none;
+                            color:white;
+                            font-weight:600;
+                            background:linear-gradient(135deg,#3b82f6,#06b6d4);">
+                            Güncelle
+                        </a>
+
+                        <a href="/Sefer/Sil/@sefer.Id"
+                           style="
+                            flex:1;
+                            text-align:center;
+                            padding:12px;
+                            border-radius:14px;
+                            text-decoration:none;
+                            color:white;
+                            font-weight:600;
+                            background:linear-gradient(135deg,#ef4444,#dc2626);">
+                            Sil
+                        </a>
+
+                    
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+</body>
+</html>

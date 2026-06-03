@@ -1,0 +1,239 @@
+﻿@page
+@model BiletKarsilastirmaSistemi.Views.Account.LoginModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giriş Yap | Bilet Karşılaştırma</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, #6366f1, transparent 30%),
+                radial-gradient(circle at bottom right, #ec4899, transparent 28%),
+                linear-gradient(135deg, #020617, #0f172a);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .login-wrapper {
+            width: 950px;
+            min-height: 560px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 32px;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 30px 90px rgba(0,0,0,0.45);
+        }
+
+        .left-panel {
+            padding: 55px;
+            position: relative;
+            background:
+                linear-gradient(135deg, rgba(99,102,241,.35), rgba(236,72,153,.18));
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 70px;
+        }
+
+        .left-panel h1 {
+            font-size: 48px;
+            line-height: 1.1;
+            margin: 0 0 20px;
+        }
+
+        .left-panel p {
+            color: #dbeafe;
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 430px;
+        }
+
+        .features {
+            margin-top: 45px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            padding: 12px 16px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.13);
+            border: 1px solid rgba(255,255,255,0.15);
+            font-size: 14px;
+        }
+
+        .right-panel {
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-panel h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e2e8f0;
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(15,23,42,0.8);
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .input-group input:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 4px rgba(129,140,248,0.18);
+        }
+
+        .login-btn {
+            width: 100%;
+            margin-top: 12px;
+            padding: 15px;
+            border: none;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(236,72,153,0.35);
+        }
+
+        .demo-box {
+            margin-top: 25px;
+            padding: 14px 16px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.08);
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .error {
+            background: rgba(239,68,68,0.15);
+            border: 1px solid rgba(239,68,68,0.35);
+            color: #fecaca;
+            padding: 12px;
+            border-radius: 14px;
+            margin-bottom: 18px;
+        }
+
+        @@media (max-width: 900px) {
+            .login-wrapper {
+                width: 92%;
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-wrapper">
+        <div class="left-panel">
+            <div class="brand">BiletGo</div>
+
+            <h1>Yolculuğunu akıllıca seç.</h1>
+
+            <p>
+                Otobüs, tren ve uçak seferlerini tek ekranda karşılaştır.
+                Fiyat, saat ve firma bilgilerine göre en uygun bileti seç.
+            </p>
+
+            <div class="features">
+                <div class="feature">🚌 Otobüs</div>
+                <div class="feature">🚆 Tren</div>
+                <div class="feature">✈️ Uçak</div>
+                <div class="feature">💳 Kolay Bilet</div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <h2>Giriş Yap</h2>
+            <p class="subtitle">Bilet karşılaştırma paneline hoş geldin.</p>
+
+            @if (ViewBag.Hata != null)
+            {
+                <div class="error">
+                    @ViewBag.Hata
+                </div>
+            }
+
+            <form method="post">
+                <div class="input-group">
+                    <label>Kullanıcı Adı</label>
+                    <input type="text" name="kullaniciAdi" placeholder="Kullanıcı adını gir" />
+                </div>
+
+                <div class="input-group">
+                    <label>Şifre</label>
+                    <input type="password" name="sifre" placeholder="Şifreni gir" />
+                </div>
+
+                <button class="login-btn" type="submit">
+                    Panele Giriş Yap
+                </button>
+            </form>
+
+            <div class="demo-box">
+                Demo kullanıcı: <strong>sila</strong><br />
+                Demo şifre: <strong>123</strong>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+<a href="/Account/Register" style="display:block; margin-top:18px; color:#cbd5e1; text-align:center; text-decoration:none;">
+    Hesabın yok mu? Kayıt ol
+</a>
